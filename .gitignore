@@ -1,0 +1,39 @@
+# Private archives & chat backups
+WhatsApp Chat - Hanuu.zip
+*.zip
+*.tar
+*.gz
+
+# Raw unreferenced WhatsApp dumps
+media/0*
+media/2*
+media/3*
+media/5*
+media/7*
+media/8*
+media/9*
+media/B*
+media/E*
+media/IMG_*
+media/@*
+media/b0*
+media/ef*
+!media/bg-music.mp3
+!media/call-*
+!media/couple-*
+!media/voice-note*
+
+# Python helper scripts & caches
+__pycache__/
+*.py[cod]
+*.py
+
+# Large uncompressed video files (>100MB rejected by GitHub)
+*.MOV
+*.mov
+media/*.MOV
+media/*.mov
+media/finalhappybirthdayvideo.MOV
+media/ScreenRecording*
+media/IMG_0536*
+media/web_video.mp4

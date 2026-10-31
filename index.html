@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Across The Miles 💕 Happy Birthday Hanuu!</title>
+
+  <!-- Google Fonts: Quicksand (Body), Caveat (Handwritten), Pacifico (Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamy: '#FFFDF9',
+            blush: '#FFF0F3',
+            strawberry: '#FF758F',
+            pastelRose: '#FFB3C6',
+            softPeach: '#FFE5EC',
+            cocoa: '#4A3B3C',
+            'cocoa-light': '#7A6567',
+            lavenderSoft: '#E8D7F1',
+            buttercup: '#FFF3B0',
+            mintSoft: '#D8F3DC'
+          },
+          fontFamily: {
+            quicksand: ['Quicksand', 'sans-serif'],
+            caveat: ['Caveat', 'cursive'],
+            pacifico: ['Pacifico', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body class="selection:bg-pastelRose selection:text-cocoa">
+
+  <!-- ===================================================================
+       AMBIENT FLOATING PARTICLES (Hearts, Sparkles, Paper Planes)
+       =================================================================== -->
+  <div id="ambient-particles-container"></div>
+
+  <!-- ===================================================================
+       SECTION 1A: "INCOMING FACETIME CALL" ENTRY OVERLAY
+       =================================================================== -->
+  <div id="incoming-call-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xl bg-cocoa/50 transition-all duration-700">
+    <div class="glass-panel max-w-sm w-full rounded-3xl p-8 text-center relative overflow-hidden shadow-2xl border-2 border-white/80">
+      
+      <!-- Top iOS FaceTime Header -->
+      <div class="flex items-center justify-center space-x-2 text-xs font-semibold uppercase tracking-wider text-cocoa-light mb-6">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-strawberry animate-pulse"></span>
+        <span>FaceTime Video Call</span>
+      </div>
+
+      <!-- Caller Avatar with Pulsing Radar Rings -->
+      <div class="relative w-28 h-28 mx-auto mb-6 flex items-center justify-center">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-strawberry to-pastelRose flex items-center justify-center shadow-lg border-4 border-white text-4xl text-white">
+          👑
+        </div>
+      </div>
+
+      <!-- Caller Details -->
+      <h2 id="incoming-caller-name" class="text-2xl font-bold text-cocoa mb-1 leading-snug">
+        Incoming Birthday Call for Hanuu 💕
+      </h2>
+      <p id="incoming-call-status" class="text-sm font-medium text-cocoa-light mb-8">
+        Connecting from Mumbai ✈️ Dubai (Near Dubai Mall)...
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-center space-x-6">
+        <!-- Decline (Playful Dodge Button) -->
+        <button id="decline-call-btn" class="w-14 h-14 rounded-full bg-red-100 hover:bg-red-200 text-red-500 border border-red-200 flex items-center justify-center text-xl transition-transform duration-200 shadow-md" title="Decline (Try if you dare!)">
+          ✕
+        </button>
+
+        <!-- Accept Call (Pulsing Green Button) -->
+        <button id="accept-call-btn" class="btn-accept-call px-7 py-4 rounded-full text-white font-bold text-base flex items-center space-x-2 transition hover:scale-105">
+          <span class="text-xl">📞</span>
+          <span>Accept Call</span>
+        </button>
+      </div>
+
+      <div class="mt-6 text-[11px] text-cocoa-light/80 italic">
+        *Put on your headphones for the best experience 💕
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       FLOATING AUDIO CONTROLLER (VINYL RECORD)
+       =================================================================== -->
+  <div id="vinyl-player-widget" class="fixed bottom-6 right-6 z-40 hidden transition-opacity duration-700">
+    <div class="relative group cursor-pointer" onclick="toggleBGM()">
+      <!-- Vinyl Disc -->
+      <div id="vinyl-record" class="vinyl-record flex items-center justify-center">
+        <div class="vinyl-center text-xs text-white">❤️</div>
+      </div>
+      <!-- Rising Notes Container -->
+      <div id="vinyl-notes" class="absolute inset-0 pointer-events-none"></div>
+      
+      <!-- Hover Tooltip -->
+      <div id="vinyl-tooltip" class="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold text-cocoa shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition border border-pastelRose/40">
+        Playing Our Song: Aankhein Teri (Click to pause 🎶)
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Element for Custom Song -->
+  <audio id="bg-audio" src="./media/bg-music.mp3" loop preload="auto"></audio>
+
+  <!-- ===================================================================
+       MAIN CONTENT CONTAINER
+       =================================================================== -->
+  <main class="max-w-5xl mx-auto px-4 py-12 md:py-16 space-y-24 relative z-10">
+
+    <!-- ===============================================================
+         SECTION 1B: HERO SECTION & LONG-DISTANCE BRIDGE WIDGET
+         =============================================================== -->
+    <section id="hero-section" class="text-center pt-6 space-y-6">
+      
+      <!-- Cute Ribbon Pill -->
+      <div class="inline-flex items-center space-x-2 bg-white/90 border border-pastelRose/60 px-5 py-2 rounded-full shadow-sm text-xs font-bold text-strawberry uppercase tracking-wider">
+        <span>👑</span>
+        <span id="hero-tagline">A Digital Love Scrapbook Dedicated Entirely To Hanuu</span>
+      </div>
+
+      <!-- Grand Handwritten Title -->
+      <h1 id="hero-title" class="font-handwritten text-5xl md:text-7xl font-bold text-cocoa tracking-wide leading-tight drop-shadow-sm">
+        Happy Birthday to My Entire World, Hanuu! ❤️
+      </h1>
+
+      <!-- Warm Subtitle -->
+      <p id="hero-subtitle" class="max-w-2xl mx-auto text-base md:text-lg text-cocoa-light font-medium leading-relaxed">
+        1,930 km from Mumbai to Dubai across the sea, but no amount of distance can keep my heart from yours. Counting down to 12th Nov in Hyderabad! ✈️
+      </p>
+
+      <!-- LONG-DISTANCE BRIDGE WIDGET -->
+      <div class="pt-6">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 max-w-3xl mx-auto relative hover-bounce border-2 border-white/90">
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            
+            <!-- Left City (My City) -->
+            <div class="text-center md:text-left space-y-1">
+              <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-strawberry bg-softPeach/80 px-3 py-1 rounded-full">
+                <span>📍</span>
+                <span id="bridge-my-city">Mumbai</span>
+              </div>
+              <div class="text-2xl font-bold text-cocoa font-mono" id="my-city-time">--:-- --</div>
+              <p class="text-xs text-cocoa-light font-medium">Where Tamim is missing you (IST)</p>
+            </div>
+
+            <!-- Center Flight Bridge -->
+            <div class="relative py-4 flex flex-col items-center justify-center">
+              
+              <!-- Flight SVG Arc -->
+              <svg class="w-full h-20 overflow-visible" viewBox="0 0 200 60">
+                <!-- Flight dashed trajectory -->
+                <path d="M 10 45 Q 100 5 190 45" fill="none" stroke="#FF758F" stroke-width="2.5" class="flight-path" stroke-linecap="round"/>
+                
+                <!-- Animated Paper Airplane -->
+                <g id="bridge-airplane" class="plane-glow" transform="translate(90, 18) scale(1.1)">
+                  <text font-size="20">✈️</text>
+                </g>
+
+                <!-- City Pin Dots -->
+                <circle cx="10" cy="45" r="5" fill="#FF758F"/>
+                <circle cx="190" cy="45" r="5" fill="#FF758F"/>
+              </svg>
+
+              <!-- Distance Pill -->
+              <div class="bg-white/90 border border-pastelRose/60 px-4 py-1 rounded-full shadow-sm text-xs font-bold text-cocoa mt-1 flex items-center space-x-1">
+                <span>❤️</span>
+                <span id="bridge-distance">1,930 km (1,200 Miles)</span>
+                <span class="text-cocoa-light font-normal text-[11px]">Arabian Sea • (0 km in heart)</span>
+              </div>
+
+              <!-- Send Hug Button -->
+              <button id="send-hug-btn" class="mt-3 text-xs bg-blush hover:bg-softPeach text-strawberry font-bold px-3 py-1 rounded-full border border-pastelRose/40 transition flex items-center space-x-1">
+                <span>Send Paper Plane Hug</span>
+                <span>💌</span>
+              </button>
+            </div>
+
+            <!-- Right City (Her City) -->
+            <div class="text-center md:text-right space-y-1">
+              <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-strawberry bg-softPeach/80 px-3 py-1 rounded-full">
+                <span>👑</span>
+                <span id="bridge-her-city">Dubai 🇦🇪</span>
+              </div>
+              <div class="text-2xl font-bold text-cocoa font-mono" id="her-city-time">--:-- --</div>
+              <p class="text-xs text-cocoa-light font-medium">Near Dubai Mall ✨ (Flying to Hyd on 12 Nov ✈️)</p>
+            </div>
+          </div>
+
+          <!-- Birthday Countdown Banner -->
+          <div class="mt-6 pt-4 border-t border-pastelRose/30 flex items-center justify-center">
+            <div class="inline-flex items-center space-x-2 bg-white/95 border-2 border-pastelRose/60 px-5 py-2 rounded-full shadow-sm text-xs sm:text-sm font-bold text-strawberry">
+              <span class="text-base">🎂</span>
+              <span class="text-cocoa font-medium">Hanuu's Birthday (3 Dec):</span>
+              <span class="text-strawberry font-mono font-bold" id="birthday-countdown-text">3rd December • Loading...</span>
+              <span class="text-base">✨</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 2: "OUR PIXELATED MEMORIES" (HER SCRAPBOOK)
+         =============================================================== -->
+    <section id="gallery-section" class="space-y-8">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-softPeach px-4 py-1 rounded-full text-xs font-bold text-strawberry tracking-wide uppercase">
+          Moments & Memories 📸
+        </div>
+        <h2 class="font-handwritten text-4xl md:text-5xl font-bold text-cocoa">
+          Every Smile, Every Frozen Call
+        </h2>
+        <p class="text-sm md:text-base text-cocoa-light max-w-xl mx-auto">
+          From late-night 2 AM laughs and hilarious frozen screens to the dream of our next reunion hug.
+        </p>
+      </div>
+
+      <!-- 6-Card Responsive FaceTime Masonry Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-4">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <div class="text-center">
+        <p class="text-xs text-cocoa-light font-medium italic">
+          💡 Click any memory card to open the polaroid note & send hugs to Hanuu!
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SPECIAL SECTION: THE NIGHT OF OCTOBER 11 — WHEN WE BOTH PROPOSED 🤍
+         =============================================================== -->
+    <section id="proposal-section" class="space-y-8">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-white/90 border border-pastelRose/60 px-4 py-1.5 rounded-full text-xs font-bold text-strawberry uppercase tracking-wider shadow-sm">
+          11 October 2026 • The Night That Changed Everything 🤍
+        </div>
+        <h2 class="font-handwritten text-4xl md:text-6xl font-bold text-cocoa">
+          When We Both Proposed
+        </h2>
+        <p class="text-sm md:text-base text-cocoa-light max-w-2xl mx-auto">
+          The unforgettable night distance faded away, and both of our hearts spoke the raw, unedited truth.
+        </p>
+      </div>
+
+      <!-- Dual Proposal Cards Container -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- CARD A: HANUU'S PROPOSAL (10:51 PM) -->
+        <div class="proposal-box proposal-box-hanuu p-6 md:p-8 space-y-4 relative hover-bounce">
+          <div class="flex items-center justify-between border-b border-pastelRose/30 pb-3">
+            <div class="inline-flex items-center space-x-2 text-xs font-bold text-strawberry bg-softPeach px-3 py-1 rounded-full">
+              <span>🤍</span>
+              <span>Hanuu's Confession • 10:51 PM</span>
+            </div>
+            <span class="text-xs font-mono text-cocoa-light">11 Oct 2026</span>
+          </div>
+
+          <div class="pt-2">
+            <h3 class="font-handwritten text-3xl font-bold text-strawberry leading-snug">
+              "Warna mujhe aapki mohabbat qubool hai. 🤍"
+            </h3>
+            <div class="notebook-paper py-3 mt-3 rounded-xl max-h-72 overflow-y-auto">
+              <p class="font-handwritten text-xl md:text-2xl text-cocoa leading-relaxed whitespace-pre-line">
+Main bhi aapse bohot zyada mohabbat karti hu, lafzon mein bayaan karna mushkil hai ki aap mere liye kitne khaas ho.
+
+Aapse do pal baath karke hi dil ko sukoon mil jaata hai, jaise saari pareshaaniyan kahin door chali gayi ho..
+
+Aapse kalesh karna bhi mujhe bht acha lagta hai, aur phir aapko manaana, aapke nakhre sambhalna.. yeh sab bhi mujhe utna hi pyaara lagta hai.
+
+Aapka dil bohot, bohot pyaara hai. Aapke dil mei joh mohabbat, joh narmi aur joh apnapann hai na, woh mujhe aapki taraf aur bhi kheenchta hai.
+
+Kabhi kabhi sochti hu ki aakhir aap mei aisa kya hai jo aapka khayaal aate hi mere chehre par muskurahat aa jaati hai. Phir samajh aata hai ki mohabbat ki wajah nahi hoti, bas ho jaati hai. Aur mujhe aapse bas aise hi, beintehaa mohabbat ho gayi hai..
+
+Aapki mohabbat mujhe qubool hai, aapka saath qubool hai, aapki saari achhaiyan aur kamiyan qubool hain..
+
+Mere na mei haan thi, hai.. aur shayad humesha ek khubsurat Sapna rahega...
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 text-right">
+            <span class="text-xs font-bold text-strawberry">— Hanuu 💕</span>
+          </div>
+        </div>
+
+        <!-- CARD B: TAMIM'S PROPOSAL (11:53 PM) -->
+        <div class="proposal-box proposal-box-tamim p-6 md:p-8 space-y-4 relative hover-bounce">
+          <div class="flex items-center justify-between border-b border-purple-200 pb-3">
+            <div class="inline-flex items-center space-x-2 text-xs font-bold text-purple-600 bg-lavenderSoft px-3 py-1 rounded-full">
+              <span>❤️</span>
+              <span>Tamim's Reply • 11:53 PM</span>
+            </div>
+            <span class="text-xs font-mono text-cocoa-light">11 Oct 2026</span>
+          </div>
+
+          <div class="pt-2">
+            <h3 class="font-handwritten text-3xl font-bold text-purple-700 leading-snug">
+              "Mujhe na aap kitna pasand ho woh mai bayan nhi krskta..."
+            </h3>
+            <div class="notebook-paper py-3 mt-3 rounded-xl max-h-72 overflow-y-auto">
+              <p class="font-handwritten text-xl md:text-2xl text-cocoa leading-relaxed whitespace-pre-line">
+Mujhe na aap kitna pasand ho woh mai bayan nhi krskta mujhe na hrr cheez aapki achi lgti hai...
+
+Even aapka bathroom mai jaake vape maarnaa, even aapka 14 redbull gatak jaana, even aapka channe kulche na khaake aloo kulche khaaana, even aapki woh smile jo hmesha chehre pe rhti jisko dekhe koi toh bhul jaaye ki naraz kyuu thaaa...
+
+Even aapka Hyderabadi mai daatna chaluu krna, even aapka suniyee naa bolke kuch nhi bss yuh hiii keh denaa, even aapka neend ko chhodke mujhse baatein krna, even aapka call pe achanak se itna pyaara sa muskuraane lgnaaa...
+
+Mai izhaar utna ache se kr nhi paaata... Pr aapke saamne sbh bravery hwaa hojaati ekdm bacche jaisa reh skta woh feel aata. Second thoughts nhi aate, aisa lgta hai ki koi notebook ho meri jisme mai jo chahu woh likhdu...
+
+Mai jitna bhi din guzaaara aapke saath these are the best days of my life.
+
+I reserved those 3 hearts only for u, koi aur uski jagah nhi lega...
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 text-right">
+            <span class="text-xs font-bold text-purple-600">— Tamim ❤️</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 2.7: "OUR JOURNEY ACROSS THE DAYS" (SCRAPBOOK TIMELINE)
+         =============================================================== -->
+    <section id="timeline-section" class="space-y-8">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-white/90 border border-pastelRose/60 px-4 py-1.5 rounded-full text-xs font-bold text-strawberry uppercase tracking-wider shadow-sm">
+          Our Little Love Story 📖
+        </div>
+        <h2 class="font-handwritten text-4xl md:text-5xl font-bold text-cocoa">
+          Our Journey Across The Days
+        </h2>
+        <p class="text-sm md:text-base text-cocoa-light max-w-xl mx-auto">
+          Every date, every late-night Botim call, and the moments that connected Mumbai and Dubai together.
+        </p>
+      </div>
+
+      <!-- Timeline Container -->
+      <div class="relative max-w-4xl mx-auto py-6">
+        <!-- Connecting Vertical Dotted Track -->
+        <div class="timeline-track"></div>
+
+        <div class="space-y-12 relative z-10">
+
+          <!-- Milestone 1: 16 September (Instagram DM) -->
+          <div class="timeline-node relative flex flex-col md:flex-row items-center">
+            <div class="timeline-pin left-0 md:left-1/2 md:-translate-x-1/2 bg-white">
+              <span class="text-xl">💌</span>
+            </div>
+            <div class="w-full md:w-1/2 pl-14 md:pl-0 md:pr-12 md:text-right">
+              <div class="glass-panel rounded-2xl p-6 border-2 border-white shadow-sm hover-bounce">
+                <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-strawberry bg-softPeach px-3 py-1 rounded-full mb-2">
+                  <span>✨</span>
+                  <span>16 September 2026 • First DM</span>
+                </div>
+                <h3 class="font-handwritten text-2xl md:text-3xl font-bold text-cocoa">
+                  The Spark That Started It All
+                </h3>
+                <p class="text-sm text-cocoa-light mt-2 leading-relaxed">
+                  A simple, sweet message on Instagram on 16th September, connecting Mumbai and Dubai. Neither of us had any idea that a quiet "hello" across 1,930 km would blossom into the most comforting chapter of our lives.
+                </p>
+                <div class="mt-3 text-xs font-mono text-strawberry/80 font-bold">
+                  📍 Instagram • Mumbai ✈️ Dubai
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 2: Late September (Voice Calls & Botim) -->
+          <div class="timeline-node relative flex flex-col md:flex-row items-center md:justify-end">
+            <div class="timeline-pin left-0 md:left-1/2 md:-translate-x-1/2 bg-white">
+              <span class="text-xl">📞</span>
+            </div>
+            <div class="w-full md:w-1/2 pl-14 md:pl-12 md:pr-0 md:text-left">
+              <div class="glass-panel rounded-2xl p-6 border-2 border-white shadow-sm hover-bounce">
+                <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-purple-600 bg-lavenderSoft px-3 py-1 rounded-full mb-2">
+                  <span>🌙</span>
+                  <span>Late September • From Texts to Botim Calls</span>
+                </div>
+                <h3 class="font-handwritten text-2xl md:text-3xl font-bold text-cocoa">
+                  Falling For Your Voice
+                </h3>
+                <p class="text-sm text-cocoa-light mt-2 leading-relaxed">
+                  Switching to Botim calls from Dubai, hearing your sweet Hyderabadi accent, laughing at random things, and realizing that 3 hours on call felt like 3 seconds with you.
+                </p>
+                <div class="mt-3 text-xs font-mono text-purple-600/80 font-bold">
+                  📱 Botim Calls • Dubai to Mumbai
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 3: 11 October (When We Both Proposed) -->
+          <div class="timeline-node relative flex flex-col md:flex-row items-center">
+            <div class="timeline-pin left-0 md:left-1/2 md:-translate-x-1/2 bg-white ring-2 ring-pastelRose/50">
+              <span class="text-xl">🤍</span>
+            </div>
+            <div class="w-full md:w-1/2 pl-14 md:pl-0 md:pr-12 md:text-right">
+              <div class="glass-panel rounded-2xl p-6 border-2 border-pastelRose/60 shadow-md hover-bounce bg-white/95">
+                <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-strawberry bg-softPeach px-3 py-1 rounded-full mb-2">
+                  <span>🕊️</span>
+                  <span>11 October 2026 • 10:51 PM & 11:53 PM</span>
+                </div>
+                <h3 class="font-handwritten text-2xl md:text-3xl font-bold text-strawberry">
+                  The Night Both Hearts Confessed
+                </h3>
+                <p class="text-sm text-cocoa-light mt-2 leading-relaxed">
+                  You confessed: <span class="italic font-semibold text-cocoa">"Warna mujhe aapki mohabbat qubool hai 🤍"</span>, and my hands trembled as I replied reserving those 3 hearts only for you. Distance ceased to exist that night.
+                </p>
+                <div class="mt-3 text-xs font-mono text-strawberry font-bold">
+                  💍 Forever In My Heart • 1,930 km = 0 km
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 4: 25 October (03:03 AM Sleeping Under Pink Blanket) -->
+          <div class="timeline-node relative flex flex-col md:flex-row items-center md:justify-end">
+            <div class="timeline-pin left-0 md:left-1/2 md:-translate-x-1/2 bg-white">
+              <span class="text-xl">😴</span>
+            </div>
+            <div class="w-full md:w-1/2 pl-14 md:pl-12 md:pr-0 md:text-left">
+              <div class="glass-panel rounded-2xl p-6 border-2 border-white shadow-sm hover-bounce">
+                <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-amber-600 bg-buttercup/60 px-3 py-1 rounded-full mb-2">
+                  <span>💤</span>
+                  <span>25 October 2026 • 03:03 AM</span>
+                </div>
+                <h3 class="font-handwritten text-2xl md:text-3xl font-bold text-cocoa">
+                  Safe Under The Pink Blanket
+                </h3>
+                <p class="text-sm text-cocoa-light mt-2 leading-relaxed">
+                  Phone propped against your pillow in Dubai, watching you drift into peaceful sleep under your pink blanket. Staying connected on Botim for 8+ hours just to guard your dreams across 1,930 km.
+                </p>
+                <div class="mt-3 text-xs font-mono text-amber-600/80 font-bold">
+                  🛌 08:14:22 Call Record • Pure Peace
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 5: 12 November (Dubai to Hyderabad Airport Reunion) -->
+          <div class="timeline-node relative flex flex-col md:flex-row items-center">
+            <div class="timeline-pin left-0 md:left-1/2 md:-translate-x-1/2 bg-white ring-2 ring-blue-300">
+              <span class="text-xl">✈️</span>
+            </div>
+            <div class="w-full md:w-1/2 pl-14 md:pl-0 md:pr-12 md:text-right">
+              <div class="glass-panel rounded-2xl p-6 border-2 border-white shadow-sm hover-bounce">
+                <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-blue-600 bg-blue-100/80 px-3 py-1 rounded-full mb-2">
+                  <span>⏳</span>
+                  <span>12 November 2026 • Flying to Hyderabad</span>
+                </div>
+                <h3 class="font-handwritten text-2xl md:text-3xl font-bold text-cocoa">
+                  The Airport Arrival Gate Hug
+                </h3>
+                <p class="text-sm text-cocoa-light mt-2 leading-relaxed">
+                  Counting down to 12th November when your flight from Dubai touches down in Hyderabad! Letting go of all luggage, wrapping my arms around you, and holding you so tightly that all 1,930 kilometers disappear in a single second.
+                </p>
+                <div class="mt-3 text-xs font-mono text-blue-600/80 font-bold">
+                  🫂 12 Nov Countdown • 1,930 km ➔ 0 km
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 6: 3 December (Birthday Queen Hanuu) -->
+          <div class="timeline-node relative flex flex-col md:flex-row items-center md:justify-end">
+            <div class="timeline-pin left-0 md:left-1/2 md:-translate-x-1/2 bg-white ring-4 ring-pastelRose/50 shadow-lg">
+              <span class="text-xl">🎂</span>
+            </div>
+            <div class="w-full md:w-1/2 pl-14 md:pl-12 md:pr-0 md:text-left">
+              <div class="glass-panel rounded-2xl p-6 border-2 border-strawberry/40 shadow-xl hover-bounce bg-white/95">
+                <div class="inline-flex items-center space-x-1.5 text-xs font-bold text-white bg-gradient-to-r from-strawberry to-pastelRose px-3.5 py-1 rounded-full mb-2 shadow-sm">
+                  <span>👑</span>
+                  <span>3 DECEMBER 2026 • BIRTHDAY QUEEN!</span>
+                </div>
+                <h3 class="font-handwritten text-2xl md:text-3xl font-bold text-strawberry">
+                  Celebrating My Entire Universe
+                </h3>
+                <p class="text-sm text-cocoa-light mt-2 leading-relaxed">
+                  The grandest day in the whole world—3rd December! Celebrating the most beautiful soul, the sweetest smile, and the girl who holds my heart for all eternity.
+                </p>
+                <div class="mt-3 text-xs font-mono text-strawberry font-bold">
+                  🎉 3rd December • Happy Birthday Hanuu! ✨
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 2.9: "TAMIM'S VOICE NOTE" (AUDIO MESSAGE WIDGET)
+         =============================================================== -->
+    <section id="voice-note-section" class="max-w-2xl mx-auto space-y-4">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-white/90 border border-pastelRose/60 px-4 py-1.5 rounded-full text-xs font-bold text-strawberry uppercase tracking-wider shadow-sm">
+          Suniye Na 🎧
+        </div>
+        <h2 class="font-handwritten text-4xl md:text-5xl font-bold text-cocoa">
+          A Voice Note Just For You
+        </h2>
+        <p class="text-sm text-cocoa-light">
+          Put on your earphones... a little piece of my voice keeping you company in Dubai across 1,930 km.
+        </p>
+      </div>
+
+      <!-- Voice Note Player Card -->
+      <div id="voice-note-container" class="voice-note-card p-6 md:p-8 space-y-5">
+        
+        <!-- Top Profile Bar -->
+        <div class="flex items-center justify-between border-b border-pastelRose/30 pb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-strawberry to-pastelRose flex items-center justify-center text-white text-xl shadow-md ring-2 ring-white">
+              <span>🎙️</span>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-bold text-cocoa text-base">Tamim Shaikh</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" title="Online"></span>
+              </div>
+              <p class="text-xs text-cocoa-light font-medium">Sent with all my heart to Hanuu 💕</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center space-x-1.5 text-xs font-mono text-strawberry bg-softPeach px-3 py-1 rounded-full font-bold">
+            <span>📡</span>
+            <span>Mumbai ➔ Dubai 🇦🇪 (Heading to Hyd on 12 Nov)</span>
+          </div>
+        </div>
+
+        <!-- Player Controls & Waveform -->
+        <div class="flex items-center space-x-4 pt-1">
+          <!-- Play / Pause Circular Button -->
+          <button id="voice-play-btn" class="w-14 h-14 rounded-full bg-gradient-to-r from-strawberry to-pastelRose hover:opacity-95 text-white flex-shrink-0 flex items-center justify-center shadow-lg transition transform hover:scale-105 active:scale-95 text-2xl">
+            <span id="voice-play-icon">▶</span>
+          </button>
+
+          <!-- Waveform & Time Info -->
+          <div class="flex-grow space-y-2">
+            <!-- 28 Animated Waveform Bars Container -->
+            <div id="voice-waveform" class="flex items-center space-x-1 h-12 cursor-pointer bg-white/70 px-3 py-1.5 rounded-2xl border border-pastelRose/30 shadow-inner overflow-hidden">
+              <!-- Dynamically populated bars -->
+            </div>
+
+            <!-- Time Display -->
+            <div class="flex items-center justify-between text-xs font-mono text-cocoa-light px-1">
+              <span id="voice-time-current" class="font-bold text-strawberry">0:00</span>
+              <span class="text-[11px] text-cocoa-light/80 italic">Tap bars to jump</span>
+              <span id="voice-time-duration">0:24</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Handwritten Caption Note -->
+        <div class="bg-white/80 rounded-2xl p-4 border border-pastelRose/30 shadow-sm flex items-start space-x-3">
+          <span class="text-2xl mt-0.5">💌</span>
+          <p class="font-handwritten text-xl text-cocoa leading-snug">
+            "Hearing you smile all the way from Dubai is my favorite sound in this universe, Hanuu. Until I can tell you this in person when you land in Hyderabad on 12th November, keep this note close to your heart."
+          </p>
+        </div>
+
+        <!-- Audio Element (Multiple fallbacks: MP3, M4A, OPUS, OGG) -->
+        <audio id="voice-note-audio" preload="metadata">
+          <source src="./media/voice-note.mp3" type="audio/mpeg">
+          <source src="./media/voice-note.m4a" type="audio/mp4">
+          <source src="./media/voice-note.opus" type="audio/ogg; codecs=opus">
+          <source src="./media/voice-note.ogg" type="audio/ogg">
+        </audio>
+
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 3: "LITTLE NOTES ACROSS THE SCREEN" (INTERACTIVE ENVELOPES)
+         =============================================================== -->
+    <section id="envelopes-section" class="space-y-8">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-softPeach px-4 py-1 rounded-full text-xs font-bold text-strawberry tracking-wide uppercase">
+          Letters For Hanuu ✉️
+        </div>
+        <h2 class="font-handwritten text-4xl md:text-5xl font-bold text-cocoa">
+          Little Notes Across The Screen
+        </h2>
+        <p class="text-sm md:text-base text-cocoa-light max-w-lg mx-auto">
+          Hover over any envelope to peek inside, and click to read words kept close in my heart.
+        </p>
+      </div>
+
+      <!-- 3 Interactive Envelopes Grid -->
+      <div id="envelopes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-4">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 3.5: "WHISPERS FROM MY HEART" (EMOTIONAL STICKY NOTES WALL)
+         =============================================================== -->
+    <section id="whispers-section" class="space-y-8">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-white/90 border border-pastelRose/60 px-4 py-1.5 rounded-full text-xs font-bold text-strawberry uppercase tracking-wider shadow-sm">
+          Chhoti Chhoti Baatein 💭
+        </div>
+        <h2 class="font-handwritten text-4xl md:text-5xl font-bold text-cocoa">
+          Whispers From My Heart
+        </h2>
+        <p class="text-sm md:text-base text-cocoa-light max-w-xl mx-auto">
+          The little things you do that you might not even notice, but they mean the absolute world to me.
+        </p>
+      </div>
+
+      <!-- 6 Emotional Scrapbook Sticky Notes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+        
+        <!-- Note 1: Suniye Na -->
+        <div class="sticky-note bg-[#FFF0F3] border-2 border-[#FFCCD5] -rotate-1 relative group">
+          <div class="washi-tape -top-3 left-1/2 -translate-x-1/2"></div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-strawberry mb-2">
+            <span>🌸</span>
+            <span>Aapka "Suniye Na"</span>
+          </div>
+          <p class="font-handwritten text-xl text-cocoa leading-relaxed">
+            Whenever you say <span class="font-bold text-strawberry">"suniye na"</span> in that soft, playful voice, and when I ask "kya hua?" you just laugh and say <span class="italic">"kuch nahi, bas yuh hi"</span>... my heart skips a beat every single time. That little phrase is pure magic.
+          </p>
+          <div class="text-right pt-3 text-xs font-mono text-strawberry/70 font-semibold">— My favorite melody 🎶</div>
+        </div>
+
+        <!-- Note 2: Namaz & Duas -->
+        <div class="sticky-note bg-[#F8F3FF] border-2 border-[#E8D7F1] rotate-2 relative group">
+          <div class="washi-tape washi-tape-lavender -top-3 left-1/2 -translate-x-1/2"></div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-purple-600 mb-2">
+            <span>🤲</span>
+            <span>In Every Namaz & Dua</span>
+          </div>
+          <p class="font-handwritten text-xl text-cocoa leading-relaxed">
+            Har dua mein, har sajde ke baad, bina soche ek naam sabse pehle zubaan aur dil pe aata hai — <span class="font-bold text-purple-600">Hanuu</span>. I pray not just for your happiness today, but that Allah protects your pure, gentle soul from every sorrow in this world.
+          </p>
+          <div class="text-right pt-3 text-xs font-mono text-purple-600/70 font-semibold">— Kept in my prayers 🤍</div>
+        </div>
+
+        <!-- Note 3: 03:03 AM Pink Blanket -->
+        <div class="sticky-note bg-[#FFF9E6] border-2 border-[#FFE8A3] -rotate-2 relative group">
+          <div class="washi-tape washi-tape-buttercup -top-3 left-1/2 -translate-x-1/2"></div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-amber-600 mb-2">
+            <span>🌙</span>
+            <span>03:03 AM in Dubai & The Pink Blanket</span>
+          </div>
+          <p class="font-handwritten text-xl text-cocoa leading-relaxed">
+            When you drift into sleep in Dubai under your cozy pink blanket and the screen goes dim... I never hang up the Botim call. Just hearing your soft breathing 1,930 km away across the sea brings me a calmness no place in this world can give.
+          </p>
+          <div class="text-right pt-3 text-xs font-mono text-amber-600/70 font-semibold">— Sweetest lullaby 😴</div>
+        </div>
+
+        <!-- Note 4: Hyderabadi Scolding -->
+        <div class="sticky-note bg-[#EBF9F5] border-2 border-[#C3ECD9] rotate-1 relative group">
+          <div class="washi-tape washi-tape-mint -top-3 left-1/2 -translate-x-1/2"></div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-emerald-600 mb-2">
+            <span>🙈</span>
+            <span>Your Hyderabadi Kalesh</span>
+          </div>
+          <p class="font-handwritten text-xl text-cocoa leading-relaxed">
+            Aapse kalesh karna aur phir aapka Hyderabadi accent mein daatna chalu karna... honestly, it's the most adorable thing ever. You think you're being fierce, but you just look like an angry cute kitten. I wouldn't trade your feisty side for anything!
+          </p>
+          <div class="text-right pt-3 text-xs font-mono text-emerald-600/70 font-semibold">— Cutest daat ever 😂</div>
+        </div>
+
+        <!-- Note 5: Safe Space & 3 Hearts -->
+        <div class="sticky-note bg-[#FFF3F8] border-2 border-[#FFD1E3] -rotate-1 relative group">
+          <div class="washi-tape -top-3 left-1/2 -translate-x-1/2"></div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-rose-500 mb-2">
+            <span>🤍</span>
+            <span>My Safe Space & 3 Hearts</span>
+          </div>
+          <p class="font-handwritten text-xl text-cocoa leading-relaxed">
+            With you, I don't have to put on a brave face or pretend to be someone else. Aapke saamne mai bilkul bacha ban jaata hu. You are my diary, my peace, and the one person for whom I reserved those 3 hearts forever. Nobody will ever take your place.
+          </p>
+          <div class="text-right pt-3 text-xs font-mono text-rose-500/70 font-semibold">— Only for Hanuu ❤️</div>
+        </div>
+
+        <!-- Note 6: The Airport Hug -->
+        <div class="sticky-note bg-[#EFF6FF] border-2 border-[#BFDBFE] rotate-2 relative group">
+          <div class="washi-tape washi-tape-lavender -top-3 left-1/2 -translate-x-1/2"></div>
+          <div class="flex items-center space-x-2 text-xs font-bold text-blue-600 mb-2">
+            <span>✈️</span>
+            <span>12th November • The Airport Reunion Hug</span>
+          </div>
+          <p class="font-handwritten text-xl text-cocoa leading-relaxed">
+            Every flight that connects Mumbai and Dubai, and every single day counting down to 12th November when your flight lands in Hyderabad! Very soon, no Botim screens, no distance. Just me holding you so tight that all 1,930 kilometers vanish forever.
+          </p>
+          <div class="text-right pt-3 text-xs font-mono text-blue-600/70 font-semibold">— 12 Nov in Hyderabad • 1,930 km ➔ 0 km 🫂</div>
+        </div>
+
+      </div>
+
+      <div class="text-center pt-2">
+        <p class="text-xs text-cocoa-light font-medium italic">
+          💕 Every single note written with all my heart, just for you, Hanuu.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 4: INTERACTIVE BIRTHDAY CAKE (THE PRE-FINALE)
+         =============================================================== -->
+    <section id="cake-section" class="glass-panel-warm rounded-3xl p-8 md:p-12 text-center space-y-6 relative border-4 border-white">
+      
+      <div class="inline-block bg-white/80 px-4 py-1 rounded-full text-xs font-bold text-strawberry tracking-wide uppercase shadow-sm">
+        Pre-Finale Wish 🎂
+      </div>
+
+      <h2 class="font-handwritten text-4xl md:text-6xl font-bold text-cocoa leading-tight">
+        Make A Wish, Birthday Queen!
+      </h2>
+
+      <div id="cake-prompt" class="max-w-md mx-auto text-sm md:text-base text-cocoa-light font-medium">
+        Close your eyes, make the sweetest wish for this year, and blow out the candles to unlock your final birthday gift, Hanuu!
+      </div>
+
+      <!-- Cute SVG Pastel Layered Cake with Flickering Candles -->
+      <div class="relative py-6 max-w-xs mx-auto">
+        <svg viewBox="0 0 300 240" class="w-full h-auto drop-shadow-xl overflow-visible">
+          <!-- Plate -->
+          <ellipse cx="150" cy="225" rx="140" ry="15" fill="#FFFFFF" stroke="#FFB3C6" stroke-width="3"/>
+          <ellipse cx="150" cy="223" rx="130" ry="11" fill="#FFF0F3"/>
+
+          <!-- Cake Bottom Tier -->
+          <path d="M 40 180 Q 150 200 260 180 L 260 215 Q 150 235 40 215 Z" fill="#FFE5EC"/>
+          <ellipse cx="150" cy="180" rx="110" ry="20" fill="#FFF0F3" stroke="#FFB3C6" stroke-width="2"/>
+
+          <!-- Bottom Tier Dripping Icing -->
+          <path d="M 40 180 Q 60 195 80 183 Q 100 200 120 182 Q 150 202 180 183 Q 210 200 230 184 Q 250 195 260 180" fill="none" stroke="#FF758F" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Cake Top Tier -->
+          <path d="M 75 125 Q 150 145 225 125 L 225 160 Q 150 180 75 160 Z" fill="#FFF0F3"/>
+          <ellipse cx="150" cy="125" rx="75" ry="16" fill="#FFFDF9" stroke="#FFB3C6" stroke-width="2"/>
+
+          <!-- Top Tier Strawberry Glaze Drips -->
+          <path d="M 75 125 Q 95 140 115 127 Q 135 142 155 126 Q 180 144 200 127 Q 215 138 225 125" fill="none" stroke="#FF758F" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Sprinkles -->
+          <circle cx="110" cy="155" r="3" fill="#FF758F"/>
+          <circle cx="140" cy="165" r="3" fill="#FFF3B0"/>
+          <circle cx="180" cy="158" r="3" fill="#D8F3DC"/>
+          <circle cx="210" cy="150" r="3" fill="#E8D7F1"/>
+
+          <!-- 3 Candles -->
+          <!-- Candle 1 (Left) -->
+          <rect x="105" y="85" width="8" height="36" rx="3" fill="#FFB3C6" stroke="#FF758F" stroke-width="1"/>
+          <line x1="109" y1="85" x2="109" y2="78" stroke="#4A3B3C" stroke-width="1.5"/>
+          <!-- Flame 1 -->
+          <g class="cake-flame" transform="translate(109, 68)">
+            <ellipse cx="0" cy="0" rx="5" ry="9" fill="#FFAA00"/>
+            <ellipse cx="0" cy="2" rx="3" ry="6" fill="#FFEE55"/>
+          </g>
+
+          <!-- Candle 2 (Center) -->
+          <rect x="146" y="80" width="8" height="40" rx="3" fill="#FFF3B0" stroke="#F59E0B" stroke-width="1"/>
+          <line x1="150" y1="80" x2="150" y2="72" stroke="#4A3B3C" stroke-width="1.5"/>
+          <!-- Flame 2 -->
+          <g class="cake-flame" transform="translate(150, 62)">
+            <ellipse cx="0" cy="0" rx="6" ry="11" fill="#FF758F"/>
+            <ellipse cx="0" cy="2" rx="3.5" ry="7" fill="#FFEE55"/>
+          </g>
+
+          <!-- Candle 3 (Right) -->
+          <rect x="187" y="85" width="8" height="36" rx="3" fill="#D8F3DC" stroke="#22C55E" stroke-width="1"/>
+          <line x1="191" y1="85" x2="191" y2="78" stroke="#4A3B3C" stroke-width="1.5"/>
+          <!-- Flame 3 -->
+          <g class="cake-flame" transform="translate(191, 68)">
+            <ellipse cx="0" cy="0" rx="5" ry="9" fill="#FFAA00"/>
+            <ellipse cx="0" cy="2" rx="3" ry="6" fill="#FFEE55"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Action Buttons for Blowing Out Candles -->
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <!-- Instant Button Blow -->
+        <button id="blow-candles-btn" class="bg-gradient-to-r from-strawberry to-pastelRose hover:opacity-95 text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-105 flex items-center space-x-2">
+          <span class="text-xl">🎂</span>
+          <span>Blow Out Candles</span>
+        </button>
+
+        <!-- Optional Mic Blow Detection -->
+        <button id="mic-blow-btn" class="bg-white hover:bg-softPeach text-cocoa border-2 border-pastelRose font-bold px-6 py-3 rounded-full shadow-md transition transform hover:scale-105 flex items-center space-x-2">
+          <span>🎙️</span>
+          <span>Blow with Microphone</span>
+        </button>
+      </div>
+
+      <!-- Live Mic Volume Meter (Hidden until activated) -->
+      <div id="mic-meter-container" class="max-w-xs mx-auto hidden pt-2 space-y-1">
+        <div class="text-xs font-semibold text-strawberry" id="mic-status-text">
+          Blow gently into your microphone now! 💨
+        </div>
+        <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+          <div id="mic-meter-fill" class="bg-strawberry h-full transition-all duration-75" style="width: 0%;"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         SECTION 5: THE GRAND FINALE — THE SPECIAL BIRTHDAY VIDEO
+         =============================================================== -->
+    <section id="finale-section" class="space-y-10 pt-4">
+      
+      <div class="text-center space-y-2">
+        <div class="inline-block bg-softPeach px-4 py-1 rounded-full text-xs font-bold text-strawberry tracking-wide uppercase">
+          The Grand Finale 🎁
+        </div>
+        <h2 id="finale-sweet-header" class="font-handwritten text-4xl md:text-6xl font-bold text-cocoa">
+          A Special Message Just For Hanuu...
+        </h2>
+        <p class="text-sm md:text-base text-cocoa-light max-w-lg mx-auto">
+          The emotional centerpiece of this whole site, prepared across every single mile.
+        </p>
+      </div>
+
+      <!-- THEATER FRAME CONTAINER (BORDERED WITH GLOWING FAIRY LIGHTS) -->
+      <div class="relative max-w-3xl mx-auto">
+        
+        <!-- Glowing Fairy Lights String Along Top Edge -->
+        <div class="fairy-lights-container">
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+          <div class="fairy-light"></div>
+        </div>
+
+        <!-- Theater Frame -->
+        <div class="theater-screen pt-4">
+          
+          <!-- Cinema Header Bar -->
+          <div class="flex items-center justify-between px-6 py-2.5 bg-black/40 border-b border-white/10 text-xs font-semibold text-pastelRose">
+            <div class="flex items-center space-x-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-strawberry animate-pulse"></span>
+              <span id="video-theater-title">PRIVATE SCREENING: Dedicated to Hanuu 🎬</span>
+            </div>
+            <div class="text-[11px] text-gray-400">For Your Eyes Only</div>
+          </div>
+
+          <!-- Video Wrapper -->
+          <div id="video-wrapper" class="relative aspect-video bg-black flex items-center justify-center">
+            
+            <video 
+              id="special-birthday-video" 
+              class="w-full h-full object-contain"
+              controls 
+              playsinline 
+              preload="metadata"
+            >
+              <source src="./media/finalhappybirthdayvideo.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+
+            <!-- Locked Overlay (until candles are blown out) -->
+            <div id="video-lock-overlay" class="absolute inset-0 modal-backdrop flex flex-col items-center justify-center p-6 text-center z-30">
+              <div class="text-6xl mb-3 animate-bounce">🎁</div>
+              <h3 class="text-xl md:text-2xl font-bold text-white mb-2">
+                This Birthday Surprise Is Locked!
+              </h3>
+              <p class="text-sm text-blush max-w-sm mb-6 font-medium">
+                Blow out the candles on the birthday cake above to unlock your main gift, Hanuu!
+              </p>
+              
+              <!-- Discrete unlock anyway button -->
+              <a href="#" id="unlock-anyway-btn" class="text-xs text-pastelRose/90 hover:text-white underline font-semibold transition">
+                (Or click here to unlock anyway ✨)
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- HEARTFELT CLOSING LETTER & RELATIONSHIP STATS -->
+      <div class="glass-panel rounded-3xl p-8 md:p-10 max-w-3xl mx-auto space-y-8 border-2 border-white">
+        
+        <div class="notebook-paper py-4 rounded-xl">
+          <h3 id="final-note-title" class="font-handwritten text-3xl font-bold text-cocoa mb-3">
+            From My Heart Across The Miles
+          </h3>
+          <p id="final-note-text" class="font-handwritten text-2xl text-cocoa leading-relaxed whitespace-pre-line">
+            Loading your heartfelt note...
+          </p>
+          <div class="font-handwritten text-2xl text-strawberry font-bold pt-4 text-right">
+            Forever & Always, Your Tamim 💕
+          </div>
+        </div>
+
+        <!-- Relationship Milestone Counter Pills -->
+        <div id="finale-stats-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <!-- Send Love Button -->
+        <div class="text-center pt-2">
+          <button id="send-endless-love-btn" class="bg-gradient-to-r from-strawberry to-pastelRose hover:opacity-95 text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-105 inline-flex items-center space-x-2">
+            <span>Send Endless Birthday Love to Hanuu</span>
+            <span class="text-xl">💖</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-cocoa-light pt-8 pb-4 space-y-1">
+      <p>Made with all my heart across the miles • Happy Birthday to my Hanuu in Dubai ✨</p>
+      <p class="text-[11px] opacity-75">16th September on Instagram • 11 Oct The Night We Both Proposed • 12 Nov Flying to Hyd ✈️ • 3 Dec Birthday Queen 🎂</p>
+    </footer>
+
+  </main>
+
+  <!-- ===================================================================
+       MODAL 1: PHOTO LIGHTBOX (FACETIME SCREENSHOT DETAIL)
+       =================================================================== -->
+  <div id="photo-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-xl w-full rounded-3xl p-6 md:p-8 relative modal-enter border-2 border-white shadow-2xl">
+      
+      <!-- Close Button -->
+      <button onclick="closePhotoModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-softPeach hover:bg-pastelRose text-cocoa flex items-center justify-center font-bold text-lg transition shadow-sm">
+        ✕
+      </button>
+
+      <!-- Modal Image -->
+      <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-cream shadow-inner mb-4">
+        <img id="modal-photo-img" src="" alt="Memory Photo" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Info -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-photo-title" class="text-xl font-bold text-cocoa"></h3>
+          <span id="modal-photo-time" class="text-xs font-mono bg-softPeach px-3 py-1 rounded-full text-cocoa-light font-medium"></span>
+        </div>
+        <p id="modal-photo-story" class="text-sm md:text-base text-cocoa-light leading-relaxed pt-2"></p>
+      </div>
+
+      <!-- Modal Action -->
+      <div class="mt-6 pt-4 border-t border-pastelRose/30 flex items-center justify-between">
+        <button onclick="sendModalHeart()" class="bg-strawberry hover:bg-strawberry/90 text-white font-bold px-5 py-2 rounded-full text-xs shadow-md transition transform active:scale-95 flex items-center space-x-1.5">
+          <span>Send Hug For This Memory</span>
+          <span>❤️</span>
+        </button>
+        <span id="modal-heart-count" class="text-xs font-bold text-strawberry">100 Hugs Sent</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: "OPEN WHEN" NOTEBOOK LETTER
+       =================================================================== -->
+  <div id="letter-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full rounded-3xl p-8 relative modal-enter border-4 border-pastelRose shadow-2xl overflow-y-auto max-h-[90vh]">
+      
+      <!-- Close Button -->
+      <button onclick="closeLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-softPeach hover:bg-pastelRose text-cocoa flex items-center justify-center font-bold text-lg transition shadow-sm">
+        ✕
+      </button>
+
+      <!-- Vintage Stamp & Airmail Badge -->
+      <div class="flex items-center justify-between mb-4 pb-2 border-b border-gray-100">
+        <div class="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-strawberry">
+          <span>✈️</span>
+          <span id="letter-modal-badge">Airmail Letter for Hanuu</span>
+        </div>
+        <div class="w-12 h-14 bg-pastelRose/30 border-2 border-dashed border-strawberry rounded flex items-center justify-center text-xs font-bold text-strawberry">
+          POST
+        </div>
+      </div>
+
+      <!-- Notebook Lined Content -->
+      <div class="notebook-paper py-4 rounded-xl">
+        <h3 id="letter-modal-title" class="font-handwritten text-3xl font-bold text-cocoa mb-4"></h3>
+        <p id="letter-modal-text" class="font-handwritten text-2xl text-cocoa leading-relaxed whitespace-pre-line"></p>
+        <div class="font-handwritten text-2xl text-strawberry font-bold pt-6 text-right">
+          With all my love across every mile, Tamim 💕
+        </div>
+      </div>
+
+      <!-- Close / Fold Button -->
+      <div class="text-center mt-6">
+        <button onclick="closeLetterModal()" class="bg-strawberry hover:bg-strawberry/90 text-white font-bold px-6 py-2.5 rounded-full text-xs shadow-md transition transform hover:scale-105 inline-flex items-center space-x-1.5">
+          <span>Fold Letter & Keep in Heart</span>
+          <span>💌</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="script.js?v=8"></script>
+</body>
+</html>

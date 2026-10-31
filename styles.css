@@ -1,0 +1,633 @@
+/* ===================================================================
+   ACROSS THE MILES — Ultra-Cute Long-Distance Birthday Styling
+   Dedicated to Hanuu 💕
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --creamy: #FFFDF9;
+  --blush: #FFF0F3;
+  --strawberry: #FF758F;
+  --pastel-rose: #FFB3C6;
+  --soft-peach: #FFE5EC;
+  --cocoa: #4A3B3C;
+  --cocoa-light: #7A6567;
+  --lavender: #E8D7F1;
+  --buttercup: #FFF3B0;
+  --mint: #D8F3DC;
+}
+
+/* Global Reset & Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF0F3 20%, #FFE5EC 40%, #FFF0F3 60%, #FFF8FA 80%, #FFFDF9 100%);
+  color: var(--cocoa);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF0F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB3C6;
+  border-radius: 999px;
+  border: 2px solid #FFF0F3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF758F;
+}
+
+/* Handwritten accent utilities */
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+.font-display {
+  font-family: 'Pacifico', cursive;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px -5px rgba(255, 117, 143, 0.12),
+              0 4px 12px rgba(74, 59, 60, 0.04);
+}
+
+.glass-panel-warm {
+  background: rgba(255, 240, 243, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(255, 179, 198, 0.4);
+  box-shadow: 0 15px 35px -5px rgba(255, 117, 143, 0.18);
+}
+
+/* Ambient Floating Particles Container */
+#ambient-particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-particle {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.6;
+  animation: floatUpward linear infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes floatUpward {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Card Hover Bounce */
+.hover-bounce {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+.hover-bounce:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -10px rgba(255, 117, 143, 0.25);
+}
+
+/* Washi Tape Accent */
+.washi-tape {
+  position: absolute;
+  height: 24px;
+  width: 90px;
+  background: rgba(255, 179, 198, 0.65);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  z-index: 10;
+  clip-path: polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%);
+  pointer-events: none;
+}
+.washi-tape-mint {
+  background: rgba(216, 243, 220, 0.75);
+}
+.washi-tape-buttercup {
+  background: rgba(255, 243, 176, 0.75);
+}
+.washi-tape-lavender {
+  background: rgba(232, 215, 241, 0.75);
+}
+
+/* Lined Notebook Paper Background */
+.notebook-paper {
+  background-color: #FFFDF9;
+  background-image: 
+    linear-gradient(90deg, transparent 48px, #FFB3C6 48px, #FFB3C6 50px, transparent 50px),
+    linear-gradient(#F0E6E8 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+  line-height: 32px;
+  padding-left: 64px;
+  padding-right: 24px;
+}
+
+/* Sticky Notes for Emotional Quotes Wall */
+.sticky-note {
+  border-radius: 18px;
+  padding: 1.5rem;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(74, 59, 60, 0.06), 0 2px 6px rgba(0,0,0,0.04);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticky-note:hover {
+  transform: translateY(-8px) scale(1.03) rotate(0deg) !important;
+  box-shadow: 0 20px 35px rgba(255, 117, 143, 0.22);
+  z-index: 15;
+}
+
+/* FaceTime Window Styling */
+.facetime-card {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 179, 198, 0.5);
+  box-shadow: 0 12px 28px -6px rgba(74, 59, 60, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.facetime-card:hover {
+  transform: translateY(-8px) rotate(0deg) !important;
+  box-shadow: 0 22px 40px -10px rgba(255, 117, 143, 0.3);
+  z-index: 20;
+}
+
+/* Video Frame Theater Styling */
+.theater-screen {
+  background: #1A1416;
+  border-radius: 24px;
+  border: 6px solid #FFF0F3;
+  box-shadow: 0 0 0 2px #FFB3C6,
+              0 25px 60px -15px rgba(255, 117, 143, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glowing Fairy Lights */
+.fairy-lights-container {
+  display: flex;
+  justify-content: space-around;
+  position: absolute;
+  top: -14px;
+  left: 10px;
+  right: 10px;
+  z-index: 20;
+  pointer-events: none;
+}
+.fairy-light {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+  animation: fairyGlow 2.4s ease-in-out infinite alternate;
+}
+.fairy-light::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 4px;
+  width: 6px;
+  height: 5px;
+  background: #6B7280;
+  border-radius: 2px;
+}
+
+.fairy-light:nth-child(4n+1) {
+  background: #FFF3B0;
+  box-shadow: 0 0 14px 4px #FFF3B0;
+  animation-delay: 0s;
+}
+.fairy-light:nth-child(4n+2) {
+  background: #FF758F;
+  box-shadow: 0 0 14px 4px #FF758F;
+  animation-delay: 0.6s;
+}
+.fairy-light:nth-child(4n+3) {
+  background: #FFB3C6;
+  box-shadow: 0 0 14px 4px #FFB3C6;
+  animation-delay: 1.2s;
+}
+.fairy-light:nth-child(4n+4) {
+  background: #D8F3DC;
+  box-shadow: 0 0 14px 4px #D8F3DC;
+  animation-delay: 1.8s;
+}
+
+@keyframes fairyGlow {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Vinyl Player Widget */
+.vinyl-record {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2B2122 30%, #1A1416 31%, #3D2F31 32%, #1A1416 35%, #2B2122 65%, #1A1416 70%);
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+.vinyl-spinning {
+  animation: spinVinyl 3.5s linear infinite;
+}
+.vinyl-center {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FF758F;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFDF9;
+}
+@keyframes spinVinyl {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Floating Music Notes */
+.note-bubble {
+  position: absolute;
+  color: #FF758F;
+  font-size: 16px;
+  animation: floatNote 2.5s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes floatNote {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(25px, -50px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Interactive 3D Envelope */
+.envelope-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+.envelope-wrapper {
+  position: relative;
+  background: #FFE5EC;
+  border-radius: 16px;
+  border: 2px solid #FFB3C6;
+  box-shadow: 0 10px 25px rgba(255, 117, 143, 0.15);
+  transition: all 0.4s ease;
+  overflow: visible;
+}
+.envelope-wrapper:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(255, 117, 143, 0.28);
+}
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #FFCCD5;
+  clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+  transform-origin: top center;
+  transition: transform 0.5s ease;
+  z-index: 5;
+}
+.envelope-card:hover .envelope-flap {
+  transform: rotateX(160deg);
+}
+.wax-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FF758F;
+  box-shadow: 0 4px 10px rgba(255, 117, 143, 0.4);
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: transform 0.3s ease;
+}
+.envelope-card:hover .wax-seal {
+  transform: translateX(-50%) scale(1.1);
+}
+
+/* Proposal Spotlight Cards */
+.proposal-box {
+  background: #FFFDF9;
+  border-radius: 20px;
+  border: 2px solid #FFCCD5;
+  box-shadow: 0 10px 25px rgba(255, 117, 143, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.proposal-box-hanuu {
+  border-color: #FF758F;
+  box-shadow: 0 12px 30px rgba(255, 117, 143, 0.22);
+}
+.proposal-box-tamim {
+  border-color: #B392F0;
+  box-shadow: 0 12px 30px rgba(179, 146, 240, 0.2);
+}
+
+/* Birthday Cake & Candles */
+.cake-flame {
+  animation: flameFlicker 1.2s infinite alternate ease-in-out;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 -2px 8px #FF9E00);
+}
+.flame-extinguished {
+  display: none !important;
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.12) rotate(3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.92) rotate(-1deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 0.98;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+}
+
+/* Smoke Puffs on Blowout */
+.smoke-puff {
+  position: absolute;
+  animation: smokePuffAnim 1.8s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes smokePuffAnim {
+  0% {
+    transform: translateY(0) scale(0.3);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.2);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-70px) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Long-Distance Bridge SVG Flight Path */
+.flight-path {
+  stroke-dasharray: 8 6;
+  animation: dashMove 30s linear infinite;
+}
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.plane-glow {
+  filter: drop-shadow(0 2px 6px rgba(255, 117, 143, 0.4));
+}
+
+/* Radar Pulse for Call Avatar */
+.pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #FF758F;
+  animation: rippleRing 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+  pointer-events: none;
+}
+.pulse-ring:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.pulse-ring:nth-child(3) {
+  animation-delay: 1.6s;
+}
+@keyframes rippleRing {
+  0% {
+    width: 90px;
+    height: 90px;
+    opacity: 0.9;
+  }
+  100% {
+    width: 210px;
+    height: 210px;
+    opacity: 0;
+  }
+}
+
+/* Modal Animations */
+.modal-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(74, 59, 60, 0.45);
+}
+
+.modal-enter {
+  animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Custom Pulsing Accept Call Button */
+.btn-accept-call {
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: btnPulse 2s infinite;
+}
+@keyframes btnPulse {
+  0% {
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.45), 0 0 0 16px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* Discrete Heart Pop */
+.heart-pop {
+  animation: heartPopAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes heartPopAnim {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* ===================================================================
+   FEATURE 3: "OUR JOURNEY ACROSS THE DAYS" (TIMELINE STYLES)
+   =================================================================== */
+.timeline-track {
+  position: absolute;
+  left: 20px;
+  top: 30px;
+  bottom: 30px;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, #FF758F 0, #FF758F 6px, transparent 6px, transparent 12px);
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .timeline-track {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.timeline-pin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  border: 3px solid #FF758F;
+  box-shadow: 0 4px 14px rgba(255, 117, 143, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 1.25rem;
+  z-index: 5;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.timeline-node:hover .timeline-pin {
+  transform: scale(1.18) rotate(10deg);
+}
+
+/* ===================================================================
+   FEATURE 5: "TAMIM'S VOICE NOTE" (AUDIO PLAYER)
+   =================================================================== */
+.voice-note-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF5F7 100%);
+  border: 2px solid rgba(255, 179, 198, 0.75);
+  box-shadow: 0 16px 36px -8px rgba(255, 117, 143, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-bar {
+  flex: 1;
+  min-width: 3px;
+  max-width: 5px;
+  border-radius: 9999px;
+  background-color: #FFCCD5;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  transform-origin: bottom center;
+}
+
+.wave-bar.played {
+  background-color: #FF758F;
+}
+
+.voice-note-playing .wave-bar {
+  animation: waveBounce 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes waveBounce {
+  0% { transform: scaleY(0.45); }
+  100% { transform: scaleY(1.3); }
+}
+
+/* ===================================================================
+   FEATURE 7: INTERACTIVE TOUCH & MOUSE PARTICLE TRAIL
+   =================================================================== */
+.touch-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+  user-select: none;
+  font-size: 19px;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: touchParticleFade 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes touchParticleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 24px)) scale(1.15) rotate(var(--rot, 15deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 46px)) scale(0.3) rotate(calc(var(--rot, 15deg) * 2));
+  }
+}
