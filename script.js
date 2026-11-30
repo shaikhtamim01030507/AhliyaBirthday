@@ -14,17 +14,16 @@ const CONFIG = {
   recipientName: "Hanuu",                 // Her nickname/name
   senderName: "Tamim",                    // Your name
   myCity: "Mumbai 🇮🇳",                   // Your city
-  herCity: "Dubai 🇦🇪",                   // Her current city (Near Dubai Mall)
-  destinationCity: "Hyderabad ✈️",       // Where she is coming on 12th Nov
-  distance: "1,930 km (1,200 Miles)",     // Real distance between Mumbai & Dubai across the Arabian Sea
+  herCity: "Hyderabad 🇮🇳",                // Her city
+  distance: "710 km (441 Miles)",         // Real distance between Mumbai & Hyderabad
   myTimezoneOffset: 5.5,                  // IST (UTC+5:30)
-  herTimezoneOffset: 4.0,                 // GST (UTC+4:00) — Dubai is 1.5 hours behind Mumbai
+  herTimezoneOffset: 5.5,                 // IST (UTC+5:30)
 
   // --- Hero Section ---
   heroTagline: "A Love Letter Across The Miles • Dedicated Entirely To Hanuu 👑",
   heroTitle: "Happy Birthday to My Entire World, Hanuu! ❤️",
   birthdayDate: "3 December",             // Her actual birthday
-  heroSubtitle: "Mumbai to Dubai may be 1,930 km across the sea, but you live right inside every single beat of my heart. Counting down to 12th Nov in Hyderabad & your birthday on 3rd Dec! ✈️🎂",
+  heroSubtitle: "From late-night calls in Dubai to holding your hand at Charminar—Mumbai and Hyderabad may be 710 km apart, par aisa lagta hai shayad aapka hi intezaar tha. ❤️🎂",
 
   // --- Section 2: Video Call & Moments Scrapbook ---
   calls: [
@@ -46,7 +45,7 @@ const CONFIG = {
       duration: "01:14:28",
       date: "October 25 • 12:42 AM",
       shortCaption: "Giggling on call while you showed me your new gimbal!",
-      fullStory: "Past midnight on FaceTime, you showing me your camera gimbal and laughing uncontrollably. Seeing both of our smiles on the screen together is proof that 1,930 km across the sea from Dubai is nothing when we share this kind of happiness."
+      fullStory: "Past midnight on FaceTime, you showing me your camera gimbal and laughing uncontrollably. Seeing both of our smiles on the screen together is proof that no distance across the sea or miles could ever stop our happiness."
     },
     {
       id: 3,
@@ -66,7 +65,7 @@ const CONFIG = {
       duration: "08:14:22",
       date: "October 25 • 03:03 AM",
       shortCaption: "Falling asleep on call, knowing you're safe and close.",
-      fullStory: "One of my absolute favorite memories—03:03 AM in Dubai, you drifting into deep sleep under your cozy pink blanket with your phone propped by your pillow. Staying connected on Botim for 8+ hours across 1,930 km just to hear you breathe peacefully is the sweetest comfort in the world."
+      fullStory: "One of my absolute favorite memories—03:03 AM in Dubai, you drifting into deep sleep under your cozy pink blanket with your phone propped by your pillow. Staying connected on Botim for 8+ hours from Dubai back then just to hear you breathe peacefully is the sweetest comfort in the world."
     },
     {
       id: 5,
@@ -106,7 +105,7 @@ const CONFIG = {
       colorClass: "bg-lavenderSoft",
       sealColor: "#B392F0",
       title: "When the clock says 3 AM and the distance hurts...",
-      text: `Meri jaan,\n\nIf you are reading this in the quiet of the night in Dubai, looking out towards the Dubai Mall skyline and wishing I was right next to you—close your eyes for just one second. Can you feel that? That warmth in your chest is me holding your hand from 1,930 km away in Dubai.\n\nSome of my happiest nights in this entire life have been spent falling asleep with you on Botim. Watching the timer tick past 03:03 AM while you sleep soundly under your pink blanket, with the phone propped by your pillow... hearing you breathe softly is the closest thing to heaven I know.\n\nI hate that I can't reach through this glass screen to tuck you in, to brush your hair away from your forehead, or to pull the blanket over your shoulders when you get cold. But I promise you with all of my heart: this distance is temporary. One day soon, there will be no "call connected" timer, no poor WiFi connection, and no flight tickets between us.\n\nUntil then, look out of your window at the moon—it's the exact same moon looking down on me in Mumbai. Sleep peacefully, my queen. I am loving you in my dreams too.`
+      text: `Meri jaan,\n\nIf you are reading this late at night in Hyderabad, wishing I was still sitting right beside you in that rickshaw—close your eyes for just one second. Can you feel that? That warmth in your chest is me holding your hand across all 710 km.\n\nFirst, some of my happiest nights were spent falling asleep with you on Botim while you were in Dubai—watching the timer tick past 03:03 AM under your pink blanket, just listening to you breathe. And then came 26th, 27th, and 28th November when screens finally disappeared and I got to kiss you in our first rickshaw ride, watch you at Charminar, and feel that 1.5-hour ride end in seconds.\n\nEven when distance puts miles between Mumbai and Hyderabad again, know that every single heartbeat of mine still lives next to yours. Look out of your window at the moon—it's the exact same moon shining down on me. Sleep peacefully, mera bachaa, mera kuchupuchu. I am loving you in my dreams too.`
     },
     {
       id: 3,
@@ -138,7 +137,7 @@ const CONFIG = {
       colorClass: "bg-buttercup",
       sealColor: "#F59E0B",
       title: "HAPPY BIRTHDAY TO MY ENTIRE UNIVERSE! 🎂✨",
-      text: `HAPPY BIRTHDAY HANUU! 🎉✨🤍\n\nToday is 3rd December—the day the most precious human being in my entire world was born.\n\nOur talks started on Instagram on 16th September, connecting Mumbai and Dubai. Within days, hearing that sweet Hyderabadi accent across the miles, you became my home. Then came October 11th when both of our hearts confessed the love we had been holding inside. Over 13,000 messages and countless hours on call later, you are the person I thank Allah for every single day.\n\nI wish more than anything that I could be there in Dubai today—taking you around near Dubai Mall, bringing you your favorite treats, lighting your birthday candles, looking into your eyes without a screen between us, and seeing that breathtaking smile up close.\n\nUntil 12th November when you land in Hyderabad, know that my whole heart is celebrating you all the way from Mumbai to Dubai. I pray that Allah fills your life with unlimited happiness, keeps every sorrow far away from you, grants every dua you whisper in secret, and blesses us with a lifetime of togetherness.\n\nHappy Birthday, my forever person, my Hanuu. I love you across all 1,930 kilometers and for all eternity. ❤️`
+      text: `HAPPY BIRTHDAY HANUU! 🎉✨🤍\n\nToday is 3rd December—the day the most precious human being in my entire world was born.\n\nOur talks started on Instagram on 16th September, and then came October 11th when both of our hearts confessed everything. And then came those magical three days—26th, 27th, and 28th November! From being a little awkward when we met for the first time, to our first rickshaw ride and our very first kiss, to staring at you more than Charminar and clicking unforgettable photos at the end, to kismat bringing us back together on the 28th when I thought goodbye was final...\n\nMeri toh aapke saath muskurahat hi nahi jaati! Aisa lagta hai shayad aapka hi intezaar tha. Boht zyaadaaa pyaaaaaaaar hogya haiiiiiiiiii, mera bachaa, mera kuchupuchu, meri cutuuu, meri jaanu, meri Hanuu!\n\nMay Allah fill your life with endless happiness, protect that radiant smile forever, grant every dua you whisper in secret, and bless us with a lifetime of rides together where time never runs out. Happy Birthday, my entire universe! ❤️`
     }
   ],
 
@@ -149,14 +148,14 @@ const CONFIG = {
     theaterTitle: "PRIVATE SCREENING: Dedicated to Hanuu 🎬",
     sweetHeader: "A Special Message Just For Hanuu...",
     finalNoteTitle: "From My Heart Across The Miles",
-    finalNote: `Mujhe na aap kitna pasand ho woh mai shabdon mai bayan nahi kar sakta... Mujhe na har ek cheez aapki achi lagti hai. Even aapka Hyderabadi mai daatna chalu karna, even aapka suniye naa bolke kuch nahi bas yuh hi keh dena, even aapka neend ko chhodke mujhse baatein karna, even aapka call pe achanak se itna pyaara muskuraane lagna, aur even aapka itne pyaar se mera bacha jaanu bolna...\n\nOur talks started on Instagram on 16th September, and on October 11th you gave me the greatest blessing of my life by saying: "Warna mujhe aapki mohabbat qubool hai 🤍". Over 13,220 messages later, you have become my favorite notification, my favorite person, my safe space, and my home.\n\n1,930 kilometers between Mumbai and Dubai across the Arabian Sea is just a number on a map. Because in my heart, there is zero distance between us. I reserved those 3 hearts only for you, and nobody in this world could ever take your place. Counting down to 12th November when you land in Hyderabad, and celebrating your special birthday on 3rd December! Today and every day, you are celebrated, cherished, and loved beyond measure. Happy Birthday, my beautiful Hanuu. 🎂✨❤️`,
+    finalNote: `Mujhe na aap kitna pasand ho woh mai shabdon mai bayan nahi kar sakta... Even aapka Hyderabadi mai daatna, aapka suniye naa bolke bas yuh hi keh dena, aapka neend ko chhodke baatein karna, aur humare woh 26th, 27th, and 28th November—shuru ki awkwardness se leke our first rickshaw kiss, Charminar se zyada sirf aapko dekhna, woh end ke unforgettable photos, aur 28th ko kismat ka hume wapas milaana!\n\nMeri toh aapke saath muskurahat hi nahi jaati. Aisa lagta hai shayad aapka hi intezaar tha... Boht zyaadaaa pyaaaaaaaar hogya haiiiiiiiiii, mera bachaa, mera kuchupuchu, meri cutuuu, meri jaanu, meri Hanuu!\n\nFrom 16th September on Instagram, to 11th October's confession ("Warna mujhe aapki mohabbat qubool hai 🤍"), to 3rd December celebrating YOU—Mumbai and Hyderabad ke 710 km sirf ek number hai, because I reserved those 3 hearts only for you. Happy Birthday, my beautiful Hanuu! 🎂✨❤️`,
 
     stats: [
       { label: "Talks Started", value: "16 Sep 💌" },
       { label: "Night We Proposed", value: "11 Oct 🤍" },
-      { label: "Mumbai ✈️ Dubai", value: "1,930 km 🌊" },
+      { label: "First Meet & Charminar", value: "26–28 Nov 🛺" },
       { label: "WhatsApp Texts", value: "13,220+ 💬" },
-      { label: "Landing in Hyd", value: "12 Nov ✈️" },
+      { label: "Mumbai ↔ Hyd", value: "710 km ❤️" },
       { label: "Birthday Queen", value: "3 Dec 🎂" }
     ]
   }
@@ -405,7 +404,7 @@ function updateBridgeClocks() {
   const myTimeEl = document.getElementById("my-city-time");
   const herTimeEl = document.getElementById("her-city-time");
   if (myTimeEl) myTimeEl.innerText = getCityTime(CONFIG.myTimezoneOffset); // Mumbai (IST, UTC+5.5)
-  if (herTimeEl) herTimeEl.innerText = getCityTime(CONFIG.herTimezoneOffset); // Dubai (GST, UTC+4.0)
+  if (herTimeEl) herTimeEl.innerText = getCityTime(CONFIG.herTimezoneOffset); // Hyderabad (IST, UTC+5.5)
 }
 
 // Accept Call Handler
