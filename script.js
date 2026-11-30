@@ -11,7 +11,7 @@
 
 const CONFIG = {
   // --- Personal Info ---
-  recipientName: "Hanuu",                 // Her nickname/name
+  recipientName: "Hanuu, My Ahliya",      // Her nickname & cherished title
   senderName: "Tamim",                    // Your name
   myCity: "Mumbai 🇮🇳",                   // Your city
   herCity: "Hyderabad 🇮🇳",                // Her city
@@ -20,8 +20,8 @@ const CONFIG = {
   herTimezoneOffset: 5.5,                 // IST (UTC+5:30)
 
   // --- Hero Section ---
-  heroTagline: "A Love Letter Across The Miles • Dedicated Entirely To Hanuu 👑",
-  heroTitle: "Happy Birthday to My Entire World, Hanuu! ❤️",
+  heroTagline: "A Love Letter Across The Miles • Dedicated To Hanuu, My Ahliya 👑",
+  heroTitle: "Happy Birthday to My Ahliya, My Entire World, Hanuu! ❤️",
   birthdayDate: "3 December",             // Her actual birthday
   heroSubtitle: "From late-night calls in Dubai to holding your hand at Charminar—Mumbai and Hyderabad may be 710 km apart, par aisa lagta hai shayad aapka hi intezaar tha. ❤️🎂",
 
@@ -97,7 +97,7 @@ const CONFIG = {
       colorClass: "bg-pastelRose",
       sealColor: "#FF758F",
       title: "For the quiet moments when the world feels too heavy...",
-      text: `Meri sabse pyaari Hanuu,\n\nWhenever you feel tired, overwhelmed, or whenever life feels a little too loud, I want you to stop, take a slow breath, and remember this truth: you are deeply, unconditionally, and fiercely loved.\n\nI love everything that makes you YOU. I love your sweet voice saying "suniye na", I love how you get feisty and scold me in your adorable Hyderabadi accent, I love your sudden bursts of laughter, and I love how safe I feel just hearing you breathe on call.\n\nYou don't ever have to pretend with me. You don't have to be strong, you don't have to be cheerful all the time. When you are sad, I will listen. When you are tired, I will remind you to rest. You are not just someone in my life—you are the peace in my chaos, my favorite notification, and my heart's permanent address.\n\nNever doubt how precious and irreplaceable you are to me.\n\nAlways right here, one ring away, loving you through it all.`
+      text: `Meri sabse pyaari Hanuu, my Ahliya,\n\nWhenever you feel tired, overwhelmed, or whenever life feels a little too loud, I want you to stop, take a slow breath, and remember this truth: you are deeply, unconditionally, and fiercely loved.\n\nI love everything that makes you YOU. I love your sweet voice saying "suniye na", I love how you get feisty and scold me in your adorable Hyderabadi accent, I love your sudden bursts of laughter, and I love how safe I feel just hearing you breathe on call.\n\nYou don't ever have to pretend with me. You don't have to be strong, you don't have to be cheerful all the time. When you are sad, I will listen. When you are tired, I will remind you to rest. You are not just someone in my life—you are the peace in my chaos, my favorite notification, and my heart's permanent address.\n\nNever doubt how precious and irreplaceable you are to me.\n\nAlways right here, one ring away, loving you through it all.`
     },
     {
       id: 2,
@@ -105,7 +105,7 @@ const CONFIG = {
       colorClass: "bg-lavenderSoft",
       sealColor: "#B392F0",
       title: "When the clock says 3 AM and the distance hurts...",
-      text: `Meri jaan,\n\nIf you are reading this late at night in Hyderabad, wishing I was still sitting right beside you in that rickshaw—close your eyes for just one second. Can you feel that? That warmth in your chest is me holding your hand across all 710 km.\n\nFirst, some of my happiest nights were spent falling asleep with you on Botim while you were in Dubai—watching the timer tick past 03:03 AM under your pink blanket, just listening to you breathe. And then came 26th, 27th, and 28th November when screens finally disappeared and I got to kiss you in our first rickshaw ride, watch you at Charminar, and feel that 1.5-hour ride end in seconds.\n\nEven when distance puts miles between Mumbai and Hyderabad again, know that every single heartbeat of mine still lives next to yours. Look out of your window at the moon—it's the exact same moon shining down on me. Sleep peacefully, mera bachaa, mera kuchupuchu. I am loving you in my dreams too.`
+      text: `Meri jaan,\n\nIf you are reading this late at night in Hyderabad, wishing I was still sitting right beside you in that rickshaw—close your eyes for just one second. Can you feel that? That warmth in your chest is me holding your hand across all 710 km.\n\nFirst, some of my happiest nights were spent falling asleep with you on Botim while you were in Dubai—watching the timer tick past 03:03 AM under your pink blanket, just listening to you breathe. And then came 26th, 27th, and 28th November when screens finally disappeared and I got to kiss you in our first rickshaw ride, watch you at Charminar, and feel that 1.5-hour ride end in seconds.\n\nEven when distance puts miles between Mumbai and Hyderabad again, know that every single heartbeat of mine still lives next to yours. Look out of your window at the moon—it's the exact same moon shining down on me. Sleep peacefully, meri Hanuu, mera bachaa, my Ahliya. I am loving you in my dreams too.`
     },
     {
       id: 3,
@@ -113,7 +113,7 @@ const CONFIG = {
       colorClass: "bg-softPeach",
       sealColor: "#FF8FAB",
       title: "To the purest, most breathtaking girl I know...",
-      text: `Hanuu, listen to me very carefully.\n\nIf there's ever a day when doubt creeps into your mind, or when you feel like you aren't enough—I want to look you in the eyes and silence every single one of those thoughts.\n\nTo me, you are perfection. Not because you never make mistakes, but because your heart is so incredibly pure and gentle. I see how much warmth you carry inside you. I see the tenderness in your soul, the innocence in your smile, and the genuine way you care for people.\n\nWhen I look at you—whether it's on a 2 AM call with zero sleep, or with your hair tied up eating noodles with glasses on your head—my heart melts every single time. You don't need filters, you don't need fancy outfits, and you never have to impress me. You stole my heart just by being your authentic, wonderful, goofy self.\n\nYou are the greatest blessing Allah has brought into my life. Walk with your head held high today, because you are cherished beyond words.`
+      text: `Hanuu — my Ahliya, listen to me very carefully.\n\nIf there's ever a day when doubt creeps into your mind, or when you feel like you aren't enough—I want to look you in the eyes and silence every single one of those thoughts.\n\nTo me, you are perfection. Not because you never make mistakes, but because your heart is so incredibly pure and gentle. I see how much warmth you carry inside you. I see the tenderness in your soul, the innocence in your smile, and the genuine way you care for people.\n\nWhen I look at you—whether it's on a 2 AM call with zero sleep, or with your hair tied up eating noodles with glasses on your head—my heart melts every single time. You don't need filters, you don't need fancy outfits, and you never have to impress me. You stole my heart just by being your authentic, wonderful, goofy self.\n\nYou are the greatest blessing Allah has brought into my life. Walk with your head held high today, because you are cherished beyond words.`
     },
     {
       id: 4,
@@ -133,11 +133,11 @@ const CONFIG = {
     },
     {
       id: 6,
-      badge: "Open On Your Birthday (3rd Dec), My Queen Hanuu",
+      badge: "Open On Your Birthday (3rd Dec), My Ahliya Hanuu",
       colorClass: "bg-buttercup",
       sealColor: "#F59E0B",
       title: "HAPPY BIRTHDAY TO MY ENTIRE UNIVERSE! 🎂✨",
-      text: `HAPPY BIRTHDAY HANUU! 🎉✨🤍\n\nToday is 3rd December—the day the most precious human being in my entire world was born.\n\nOur talks started on Instagram on 16th September, and then came October 11th when both of our hearts confessed everything. And then came those magical three days—26th, 27th, and 28th November! From being a little awkward when we met for the first time, to our first rickshaw ride and our very first kiss, to staring at you more than Charminar and clicking unforgettable photos at the end, to kismat bringing us back together on the 28th when I thought goodbye was final...\n\nMeri toh aapke saath muskurahat hi nahi jaati! Aisa lagta hai shayad aapka hi intezaar tha. Boht zyaadaaa pyaaaaaaaar hogya haiiiiiiiiii, mera bachaa, mera kuchupuchu, meri cutuuu, meri jaanu, meri Hanuu!\n\nMay Allah fill your life with endless happiness, protect that radiant smile forever, grant every dua you whisper in secret, and bless us with a lifetime of rides together where time never runs out. Happy Birthday, my entire universe! ❤️`
+      text: `HAPPY BIRTHDAY HANUU, MY AHLIYA! 🎉✨🤍\n\nToday is 3rd December—the day the most precious human being in my entire world was born.\n\nOur talks started on Instagram on 16th September, and then came October 11th when both of our hearts confessed everything. And then came those magical three days—26th, 27th, and 28th November! From being a little awkward when we met for the first time, to our first rickshaw ride and our very first kiss, to staring at you more than Charminar and clicking unforgettable photos at the end, to kismat bringing us back together on the 28th when I thought goodbye was final...\n\nMeri toh aapke saath muskurahat hi nahi jaati! Aisa lagta hai shayad aapka hi intezaar tha. Boht zyaadaaa pyaaaaaaaar hogya haiiiiiiiiii, mera bachaa, mera kuchupuchu, meri cutuuu, meri jaanu, meri Hanuu, my Ahliya!\n\nMay Allah fill your life with endless happiness, protect that radiant smile forever, grant every dua you whisper in secret, and bless us with a lifetime of rides together where time never runs out. Happy Birthday, my forever person, my Ahliya, my Hanuu! ❤️`
     }
   ],
 
@@ -145,10 +145,10 @@ const CONFIG = {
   grandFinale: {
     videoSrc: "./media/finalhappybirthdayvideo.mp4",
     videoPoster: "./media/call-1.jpg",
-    theaterTitle: "PRIVATE SCREENING: Dedicated to Hanuu 🎬",
-    sweetHeader: "A Special Message Just For Hanuu...",
+    theaterTitle: "PRIVATE SCREENING: Dedicated to My Ahliya, Hanuu 🎬",
+    sweetHeader: "A Special Message Just For Hanuu, My Ahliya...",
     finalNoteTitle: "From My Heart Across The Miles",
-    finalNote: `Mujhe na aap kitna pasand ho woh mai shabdon mai bayan nahi kar sakta... Even aapka Hyderabadi mai daatna, aapka suniye naa bolke bas yuh hi keh dena, aapka neend ko chhodke baatein karna, aur humare woh 26th, 27th, and 28th November—shuru ki awkwardness se leke our first rickshaw kiss, Charminar se zyada sirf aapko dekhna, woh end ke unforgettable photos, aur 28th ko kismat ka hume wapas milaana!\n\nMeri toh aapke saath muskurahat hi nahi jaati. Aisa lagta hai shayad aapka hi intezaar tha... Boht zyaadaaa pyaaaaaaaar hogya haiiiiiiiiii, mera bachaa, mera kuchupuchu, meri cutuuu, meri jaanu, meri Hanuu!\n\nFrom 16th September on Instagram, to 11th October's confession ("Warna mujhe aapki mohabbat qubool hai 🤍"), to 3rd December celebrating YOU—Mumbai and Hyderabad ke 710 km sirf ek number hai, because I reserved those 3 hearts only for you. Happy Birthday, my beautiful Hanuu! 🎂✨❤️`,
+    finalNote: `Mujhe na aap kitna pasand ho woh mai shabdon mai bayan nahi kar sakta... Even aapka Hyderabadi mai daatna, aapka suniye naa bolke bas yuh hi keh dena, aapka neend ko chhodke baatein karna, aur humare woh 26th, 27th, and 28th November—shuru ki awkwardness se leke our first rickshaw kiss, Charminar se zyada sirf aapko dekhna, woh end ke unforgettable photos, aur 28th ko kismat ka hume wapas milaana!\n\nMeri toh aapke saath muskurahat hi nahi jaati. Aisa lagta hai shayad aapka hi intezaar tha... Boht zyaadaaa pyaaaaaaaar hogya haiiiiiiiiii, mera bachaa, mera kuchupuchu, meri cutuuu, meri jaanu, meri Hanuu, my Ahliya!\n\nFrom 16th September on Instagram, to 11th October's confession ("Warna mujhe aapki mohabbat qubool hai 🤍"), to 3rd December celebrating YOU—Mumbai and Hyderabad ke 710 km sirf ek number hai, because I reserved those 3 hearts only for you. Happy Birthday, my beautiful Hanuu, my Ahliya! 🎂✨❤️`,
 
     stats: [
       { label: "Talks Started", value: "16 Sep 💌" },
@@ -156,7 +156,7 @@ const CONFIG = {
       { label: "First Meet & Charminar", value: "26–28 Nov 🛺" },
       { label: "WhatsApp Texts", value: "13,220+ 💬" },
       { label: "Mumbai ↔ Hyd", value: "710 km ❤️" },
-      { label: "Birthday Queen", value: "3 Dec 🎂" }
+      { label: "My Ahliya Hanuu", value: "3 Dec 🎂" }
     ]
   }
 };
@@ -743,7 +743,7 @@ function extinguishCandles() {
       <div class="text-2xl font-bold text-strawberry animate-bounce">
         ✨ Wish Made! Candles Blown Out! ✨
       </div>
-      <p class="text-cocoa font-medium mt-1">Scroll down to see your unlocked Grand Birthday Gift, Hanuu! 👇</p>
+      <p class="text-cocoa font-medium mt-1">Scroll down to see your unlocked Grand Birthday Gift, my Ahliya Hanuu! 👇</p>
     `;
   }
 
@@ -1159,7 +1159,7 @@ function updateBirthdayCountdown() {
 
   // If today is Dec 3 (within 24 hours)
   if (diff <= 0 && diff > -86400000) {
-    countdownEl.innerText = "🎉 TODAY IS 3RD DEC! HAPPY BIRTHDAY QUEEN HANUU! 👑✨";
+    countdownEl.innerText = "🎉 TODAY IS 3RD DEC! HAPPY BIRTHDAY HANUU, MY AHLIYA! 👑✨";
     return;
   }
 
