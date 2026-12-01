@@ -144,7 +144,7 @@ const CONFIG = {
   // --- Section 5: The Grand Finale Video & Closing ---
   grandFinale: {
     videoSrc: "./media/finalhappybirthdayvideo.mp4",
-    videoPoster: "./media/call-1.jpg",
+    videoPoster: "./media/final-video-poster.jpg",
     theaterTitle: "PRIVATE SCREENING: Dedicated to My Ahliya, Hanuu 🎬",
     sweetHeader: "A Special Message Just For Hanuu, My Ahliya...",
     finalNoteTitle: "From My Heart Across The Miles",
@@ -865,9 +865,15 @@ function initGrandFinale() {
   if (finalNoteTitle) finalNoteTitle.innerText = CONFIG.grandFinale.finalNoteTitle;
   if (finalNoteText) finalNoteText.innerText = CONFIG.grandFinale.finalNote;
 
-  // Video fallback and coordination with BGM
+  // Video setup, poster, fallback and coordination with BGM
   if (videoEl) {
-    videoEl.src = CONFIG.grandFinale.videoSrc;
+    if (CONFIG.grandFinale.videoPoster) {
+      videoEl.poster = CONFIG.grandFinale.videoPoster;
+    }
+    const existingSource = videoEl.querySelector("source");
+    if (!existingSource || existingSource.getAttribute("src") !== CONFIG.grandFinale.videoSrc) {
+      videoEl.src = CONFIG.grandFinale.videoSrc;
+    }
 
     // Pause BGM when video plays to prevent overlapping audio
     videoEl.addEventListener("play", () => {
@@ -897,9 +903,10 @@ function initGrandFinale() {
       }
     });
 
-    // Graceful fallback for video error
+    // Graceful fallback only on actual media error (ignore harmless aborts)
     videoEl.addEventListener("error", () => {
-      console.log("special-birthday-video.mp4 not found, showing cozy placeholder preview.");
+      if (videoEl.error && videoEl.error.code === 1) return;
+      console.warn("Video load error:", videoEl.error);
       showVideoFallbackPlaceholder();
     });
   }
@@ -927,8 +934,11 @@ function showVideoFallbackPlaceholder() {
       <div class="text-5xl animate-bounce mb-3">🎬💕</div>
       <h3 class="text-xl font-bold text-pastelRose mb-2">Your Special Birthday Video Goes Here!</h3>
       <p class="text-sm text-gray-300 max-w-md mb-4">
-        Place your video file named <code class="bg-black/40 px-2 py-1 rounded text-strawberry font-mono">special-birthday-video.mp4</code> inside the <code class="bg-black/40 px-2 py-1 rounded text-strawberry font-mono">./media/</code> folder.
+        Your browser couldn't stream the video inline right away. Tap below to open or download it directly!
       </p>
+      <a href="./media/finalhappybirthdayvideo.mp4" target="_blank" rel="noopener" class="mb-4 bg-strawberry hover:opacity-90 text-white font-bold px-5 py-2 rounded-full text-xs shadow-md transition">
+        Open Video Directly 🎬
+      </a>
       <div class="flex items-center space-x-2 bg-strawberry/20 text-pastelRose px-4 py-2 rounded-full text-xs border border-strawberry/40">
         <span>✨ Audio coordinates automatically when you play it!</span>
       </div>
